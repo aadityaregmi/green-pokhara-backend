@@ -28,8 +28,8 @@ app.get('/', (req, res) => {
 // Booking API route
 app.post('/api/booking', async (req, res) => {
   try {
-    const { name, email, phone, people, tour, destination, start_date, end_date, pickup, message } = req.body;
-    const booking = new Booking({ name, email, phone, people, tour, destination, start_date, end_date, pickup, message });
+    const { name, email, nationality, phone, people, tour, destination, start_date, end_date, pickup, message } = req.body;
+    const booking = new Booking({ name, email, nationality, phone, people, tour, destination, start_date, end_date, pickup, message });
     await booking.save();
     res.json({ success: true, message: 'Booking submitted successfully!' });
   } catch (error) {

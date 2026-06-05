@@ -18,6 +18,15 @@ const bookingSchema = new mongoose.Schema(
       match: [/^\S+@\S+\.\S+$/, 'Please enter a valid email address']
     },
 
+    nationality: {
+      type: String,
+      required: [true, 'Nationality is required'],
+      enum: {
+      values: ['Nepali', 'Others'],
+      message: 'Invalid nationality'
+     }
+    },
+
     phone: {
       type: String,
       required: [true, 'Phone number is required'],
