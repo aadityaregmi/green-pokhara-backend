@@ -91,6 +91,17 @@ app.post('/api/admin/login', (req, res) => {
     res.status(401).json({ success: false, message: 'Invalid username or password' });
   }
 });
+// ===== TEMPORARY DEBUG — DELETE THIS AFTER FIXING =====
+app.get('/api/debug-auth', (req, res) => {
+  const hash = process.env.ADMIN_PASS_HASH || '';
+  res.json({
+    adminUser: process.env.ADMIN_USER || '(missing)',
+    hashLength: hash.length,
+    hashStartsWith: hash.substring(0, 7),
+    passwordMatches: require('bcryptjs').compareSync('Dream11sucess', hash),
+    jwtSecretLength: (process.env.JWT_SECRET || '').length
+  });
+});
 // Start server
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
